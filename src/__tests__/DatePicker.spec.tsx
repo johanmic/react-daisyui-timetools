@@ -11,7 +11,12 @@ describe("DatePicker", () => {
   })
 
   it("hides an open calendar while disabled", () => {
-    const props = { value: "2026-11-12", onChange: mockOnChange, open: true }
+    const props = {
+      value: "2026-11-12",
+      onChange: mockOnChange,
+      open: true,
+      locale: "en",
+    }
     const { rerender } = render(<DatePicker {...props} />)
 
     expect(screen.getByRole("button", { name: "13" })).toBeInTheDocument()
